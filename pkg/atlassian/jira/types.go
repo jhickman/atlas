@@ -25,6 +25,7 @@ var atlassianTimeFormats = []string{
 	"2006-01-02T15:04:05.000-0700", // Atlassian format with milliseconds and +HHMM timezone
 	"2006-01-02T15:04:05-0700",     // Atlassian format without milliseconds
 	time.RFC3339Nano,               // "2006-01-02T15:04:05.999999999Z07:00"
+	"2006-01-02",                   // Date-only format used by Jira Cloud (e.g. dueDate, fix versions)
 }
 
 // UnmarshalJSON implements json.Unmarshaler interface
@@ -476,7 +477,7 @@ type Worklog struct {
 	Self             string        `json:"self,omitempty"`
 	Author           *User         `json:"author,omitempty"`
 	UpdateAuthor     *User         `json:"updateAuthor,omitempty"`
-	Comment          string        `json:"comment,omitempty"`
+	Comment          *Description  `json:"comment,omitempty"` // Can be plain text or ADF format (Cloud)
 	Created          AtlassianTime `json:"created,omitempty"`
 	Updated          AtlassianTime `json:"updated,omitempty"`
 	Started          AtlassianTime `json:"started"`

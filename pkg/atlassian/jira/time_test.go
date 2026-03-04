@@ -67,6 +67,19 @@ func TestAtlassianTime_UnmarshalJSON(t *testing.T) {
 			},
 		},
 		{
+			name:    "Date-only format used by Jira Cloud (e.g. dueDate, fix versions)",
+			input:   `"2026-05-15"`,
+			wantErr: false,
+			check: func(t *testing.T, at AtlassianTime) {
+				if at.Year() != 2026 || at.Month() != 5 || at.Day() != 15 {
+					t.Errorf("wrong date: %v", at.Time)
+				}
+				if at.Hour() != 0 || at.Minute() != 0 || at.Second() != 0 {
+					t.Errorf("expected midnight, got: %v", at.Time)
+				}
+			},
+		},
+		{
 			name:    "Invalid format",
 			input:   `"not a time"`,
 			wantErr: true,
